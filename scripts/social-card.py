@@ -68,6 +68,7 @@ def render():
  d.text((76,460),CFG['subtitle'],font=font(30),fill=accent)
  d.line((76,530,1124,530),fill=accent,width=2)
  d.text((76,555),CFG['slug']+'.pages.dev',font=font(24),fill='white')
+ PUBLIC.mkdir(parents=True,exist_ok=True)
  im.save(PUBLIC/IMAGE,optimize=True)
  with Image.open(PUBLIC/IMAGE) as check:check.verify()
 def edit(path,transform):
