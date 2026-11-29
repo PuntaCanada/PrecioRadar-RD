@@ -1,0 +1,19 @@
+{
+  "slug": "precioradar-rd",
+  "name": "PrecioRadar RD",
+  "headline": "Conoce los precios.\nDecide mejor.",
+  "subtitle": "Estadísticas oficiales · República Dominicana",
+  "bg": "#075e54",
+  "accent": "#c5e8b6",
+  "mark": "PR",
+  "public": "public",
+  "image": "social-card.png",
+  "pages": [
+    "index.html",
+    "es/index.html",
+    "en/index.html",
+    "de/index.html",
+    "fr/index.html",
+    "it/index.html"
+  ]
+}
