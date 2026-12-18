@@ -45,3 +45,12 @@ for(const [i,l] of langs.entries()){
 
 // Shared navigation control on generated public pages (implicit body end).
 for(const path of ['public/index.html',...langs.map(l=>'public/'+l+'/index.html')]){const html=readFileSync(path,'utf8');writeFileSync(path,html.replace('</style>',".back-to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;padding:0;border:2px solid white;border-radius:50%;background:#174d3c;color:white;font:700 26px/1 system-ui;cursor:pointer}.back-to-top[hidden]{display:none}.back-to-top:focus-visible{outline:3px solid #d99c24;outline-offset:3px}</style>")+"<script>(()=>{const b=document.createElement('button');b.type='button';b.className='back-to-top';b.hidden=true;b.textContent='↑';b.title=({es:'Volver arriba',en:'Back to top',de:'Nach oben',fr:'Retour en haut',it:'Torna in alto'})[document.documentElement.lang]||'Back to top';b.setAttribute('aria-label',b.title);document.body.append(b);const update=()=>{b.hidden=scrollY<400};addEventListener('scroll',update,{passive:true});addEventListener('pageshow',update);update();b.onclick=()=>{const h=document.querySelector('h1')||document.body;h.setAttribute('tabindex','-1');h.focus({preventScroll:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}})();</script>");}
+
+// Localized contact link for the central network, without changing price functions.
+const networkContactLabels={es:'Publicidad y contacto',en:'Advertising &amp; contact',de:'Werbung &amp; Kontakt',fr:'Publicité et contact',it:'Pubblicità e contatti'};
+for(const path of ['public/index.html',...langs.map(l=>'public/'+l+'/index.html')]){
+ const html=readFileSync(path,'utf8'), lang=html.match(/<html lang="([a-z]+)"/)?.[1];
+ if(!networkContactLabels[lang]||!html.includes('</footer>'))throw Error('Missing contact footer '+path);
+ const href='https://website-network-contact.marc-rosemann1.workers.dev/contact?project=precioradar-rd&amp;lang='+lang;
+ writeFileSync(path,html.replace('</footer>',' · <a style="color:inherit;text-decoration:underline;" href="'+href+'">'+networkContactLabels[lang]+'</a></footer>'));
+}
