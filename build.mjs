@@ -54,3 +54,16 @@ for(const path of ['public/index.html',...langs.map(l=>'public/'+l+'/index.html'
  const href='https://website-network-contact.marc-rosemann1.workers.dev/contact?project=precioradar-rd&amp;lang='+lang;
  writeFileSync(path,html.replace('</footer>',' · <a style="color:inherit;text-decoration:underline;" href="'+href+'">'+networkContactLabels[lang]+'</a></footer>'));
 }
+
+// Explicit HTML end for Pages' existing automatic Web Analytics injection.
+// Notice describes the existing optional measurement; no new tracking code or region override.
+const analyticsNotice={"es":"Información sobre medición: si está habilitada, Cloudflare Web Analytics recopila datos de rendimiento y visitas de esta página para obtener estadísticas agregadas. Más información: ","en":"Analytics information: when enabled, Cloudflare Web Analytics collects page performance and visit data for aggregate statistics. More information: ","de":"Hinweis zur Besuchsmessung: Wenn aktiviert, erfasst Cloudflare Web Analytics Seitenleistungs- und Besuchsdaten für aggregierte Statistiken. Weitere Informationen: ","fr":"Information sur la mesure d’audience : lorsqu’elle est activée, Cloudflare Web Analytics collecte des données de performance et de visite pour des statistiques agrégées. Plus d’informations : ","it":"Informazioni sulla misurazione: se attivo, Cloudflare Web Analytics raccoglie dati sulle prestazioni e sulle visite per statistiche aggregate. Ulteriori informazioni: "};
+const analyticsPrivacyLabel={"es":"Privacidad de Cloudflare","en":"Cloudflare privacy","de":"Cloudflare Datenschutz","fr":"Confidentialité Cloudflare","it":"Privacy Cloudflare"};
+for(const path of ['public/index.html',...langs.map(l=>'public/'+l+'/index.html')]){
+ const html=readFileSync(path,'utf8'), lang=html.match(/<html lang="([a-z]+)"/)?.[1];
+ if(!analyticsNotice[lang]||!html.includes('</footer>')||/<\/body\s*>/i.test(html))throw Error('Unexpected public document structure '+path);
+ const notice='<p class="analytics-info">'+escape(analyticsNotice[lang])+'<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">'+escape(analyticsPrivacyLabel[lang])+'</a>.</p>';
+ const result=html.replace('</footer>',notice+'</footer>')+'</body></html>\n';
+ if(!result.endsWith('</body></html>\n'))throw Error('Missing document close '+path);
+ writeFileSync(path,result);
+}
